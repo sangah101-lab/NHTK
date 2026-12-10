@@ -1,0 +1,127 @@
+.common-footer,
+.common-footer * {
+    box-sizing: border-box;
+}
+
+.common-footer {
+    flex: none;
+    width: 100%;
+    margin: 0;
+    border-top: 1px solid #b7d8ea;
+    background: #f3f9fd;
+    color: #25445b;
+    font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN",
+                 "Yu Gothic", Meiryo, sans-serif;
+}
+
+.common-footer .footer-inner {
+    width: min(92%, 1280px);
+    margin: 0 auto;
+}
+
+.common-footer .footer-main {
+    display: flex;
+    align-items: center;
+    gap: clamp(24px, 4vw, 56px);
+    padding: 23px 0 19px;
+}
+
+.common-footer .footer-brand {
+    flex-shrink: 0;
+}
+
+.common-footer .footer-brand form {
+    margin: 0;
+}
+
+.common-footer .footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    appearance: none;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #172b39;
+    font-family: "Arial Rounded MT Bold", "Arial Black", sans-serif;
+    font-size: 34px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.065em;
+    cursor: pointer;
+}
+
+.common-footer .footer-logo span {
+    color: #66bce6;
+    font-size: 21px;
+    letter-spacing: 0;
+}
+
+.common-footer .footer-logo:focus-visible {
+    outline: 2px solid #1777af;
+    outline-offset: 4px;
+}
+
+.common-footer .footer-slogan {
+    margin: 7px 0 0;
+    color: #506979;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.common-footer .footer-info {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: baseline;
+    gap: 5px 20px;
+    min-width: 0;
+    margin: 0;
+    padding: 2px 0 2px clamp(24px, 4vw, 56px);
+    border-left: 1px solid #bad2e0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.common-footer .footer-info dt {
+    color: #25445b;
+    font-weight: 700;
+}
+
+.common-footer .footer-info dd {
+    min-width: 0;
+    margin: 0;
+    color: #506979;
+    overflow-wrap: anywhere;
+}
+
+.common-footer .footer-copyright {
+    margin: 0;
+    padding: 11px 0 14px;
+    border-top: 1px solid #d6e6ef;
+    color: #526c7b;
+    line-height: 1.4;
+}
+
+.common-footer .footer-copyright small {
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .common-footer .footer-main {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 20px 0 16px;
+    }
+
+    .common-footer .footer-logo {
+        font-size: 30px;
+    }
+
+    .common-footer .footer-info {
+        width: 100%;
+        gap: 5px 14px;
+        padding: 0;
+        border-left: 0;
+    }
+}

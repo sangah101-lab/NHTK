@@ -1,0 +1,93 @@
+.site-header,
+.site-header * {
+    box-sizing: border-box;
+}
+
+.site-header {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: 96%;
+    max-width: 1560px;
+    margin: 0 auto;
+    padding: clamp(8px, 1.3vh, 14px) 2%;
+    border-bottom: 2px solid #b7dff8;
+    background: #fff;
+    color: #142338;
+    font-family: "Hiragino Maru Gothic ProN", "Yu Gothic",
+                 Meiryo, sans-serif;
+}
+
+.site-header form {
+    margin: 0;
+}
+
+.site-header .header-button {
+    appearance: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.site-header .brand {
+    color: #101010;
+    font-family: "Arial Rounded MT Bold", "Arial Black", sans-serif;
+    font-size: clamp(28px, min(3vw, 5vh), 46px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.065em;
+}
+
+.site-header .brand span {
+    color: #71c8ed;
+    font-size: 0.62em;
+    letter-spacing: 0;
+}
+
+.site-header .header-menu {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 2.6vw, 38px);
+    font-size: clamp(14px, min(1.35vw, 2.5vh), 20px);
+    font-weight: 700;
+}
+
+.site-header .header-menu button:hover {
+    color: #1973a8;
+}
+
+.site-header .header-button:focus-visible {
+    outline: 3px solid #1777af;
+    outline-offset: 4px;
+}
+
+.site-header .login-link {
+    padding-left: clamp(14px, 2vw, 28px);
+    border-left: 1px solid #91b7d0;
+}
+
+@media (max-width: 760px) {
+    .site-header {
+        width: 94%;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 12px 1%;
+    }
+
+    .site-header .header-menu {
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        font-size: 14px;
+    }
+
+    .site-header .login-link {
+        padding-left: 12px;
+    }
+}

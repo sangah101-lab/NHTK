@@ -1,0 +1,431 @@
+/* ========================================
+   1. 기본 설정
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    color: #142338;
+    background: #fff;
+    font-family: "Hiragino Maru Gothic ProN", "Yu Gothic",
+                 Meiryo, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+    outline: 3px solid #1777af;
+    outline-offset: 3px;
+}
+
+.home-screen {
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+/* ========================================
+   2. 메인 화면
+======================================== */
+
+.home {
+    position: relative;
+    z-index: 1;
+    flex: none;
+    display: grid;
+    grid-template-columns: minmax(0, 37fr) minmax(0, 63fr);
+    align-items: center;
+    column-gap: 1%;
+    width: min(94%, 155vh, 1440px);
+    margin: auto;
+    padding: clamp(10px, 2vh, 22px) 0;
+}
+
+.intro {
+    min-width: 0;
+    padding-left: 2%;
+    container-type: inline-size;
+}
+
+.main-logo {
+    margin: 0;
+    color: #101010;
+    font-family: "Arial Rounded MT Bold", "Arial Black", sans-serif;
+    font-size: clamp(46px, 20cqw, 100px);
+    font-weight: 900;
+    line-height: 0.98;
+    letter-spacing: -0.065em;
+}
+
+.intro h1 {
+    margin: 0.55em 0 0;
+    color: #141414;
+    font-size: clamp(16px, 5.35cqw, 28px);
+    line-height: 1.45;
+    text-decoration: underline;
+    text-decoration-color: #afe0fa;
+    text-decoration-thickness: 0.14em;
+    text-underline-offset: 0.22em;
+}
+
+.intro-text {
+    margin: clamp(12px, 2.4vh, 24px) 0;
+    font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN",
+                 "Yu Gothic", Meiryo, sans-serif;
+    font-size: clamp(13px, 3.85cqw, 20px);
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+/* ========================================
+   3. 왼쪽 시안 버튼
+======================================== */
+
+.illustrated-menu {
+    display: grid;
+    width: min(100%, 41vh, 510px);
+    margin: 0;
+    gap: clamp(2px, 0.45vh, 6px);
+}
+
+.illustrated-menu-link {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    appearance: none;
+    border: 0;
+    border-radius: 24px;
+    background: transparent;
+    line-height: 0;
+    cursor: pointer;
+}
+
+.illustrated-menu-link svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+}
+
+.illustrated-menu-link:hover {
+    filter: brightness(1.025);
+}
+
+.menu-long-vowel {
+    fill: none;
+    stroke: #141414;
+    stroke-width: 3.8;
+    stroke-linecap: round;
+}
+
+/* ========================================
+   4. 지도와 지역 클릭 영역
+======================================== */
+
+.map-section {
+    position: relative;
+    min-width: 0;
+    scroll-margin-top: 12px;
+    container-type: inline-size;
+}
+
+.map-heading {
+    position: absolute;
+    top: 10%;
+    left: 12%;
+    z-index: 2;
+    margin: 0;
+    color: #164d70;
+    font-size: clamp(16px, 3.85cqw, 32px);
+    line-height: 1.4;
+    text-align: center;
+    transform: rotate(-8deg);
+    pointer-events: none;
+}
+
+.map-clip-definitions {
+    position: absolute;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+.region-map-form {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1390 / 1100;
+    margin: 0;
+    isolation: isolate;
+}
+
+/* 기존 지도와 같은 위치에 1536 × 1024 PNG를 겹친다. */
+.region-map-layers {
+    position: absolute;
+    left: -6.115108%;
+    top: 3.181818%;
+    width: 110.503597%;
+    height: 93.090909%;
+    pointer-events: none;
+}
+
+.region-hit,
+.region-picture {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.region-picture {
+    z-index: 1;
+    pointer-events: none;
+    transform-origin: var(--center-x) var(--center-y);
+    transition: transform 150ms ease-out;
+}
+
+.region-hit {
+    z-index: 3;
+    appearance: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    clip-path: var(--hit-shape);
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+/* 클릭 영역은 고정하고 그림만 확대한다. */
+.region-hit:hover + .region-picture,
+.region-hit:focus-visible + .region-picture {
+    z-index: 2;
+    transform: scale(1.18);
+}
+
+.region-hit:focus-visible + .region-picture {
+    filter: drop-shadow(0 0 3px #19658e);
+}
+
+/* ========================================
+   5. 지역 이름으로 선택
+======================================== */
+
+.region-list {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    color: #245678;
+    font-size: 13px;
+}
+
+.region-list summary {
+    width: fit-content;
+    margin: 0 auto;
+    padding: 5px 8px;
+    cursor: pointer;
+}
+
+.region-name-form {
+    position: absolute;
+    right: 3%;
+    bottom: 30px;
+    left: 3%;
+    z-index: 4;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin: 0;
+    padding: 10px;
+    background: #fff;
+    border: 1px solid #c5dfed;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px #15374e1a;
+}
+
+.region-name-form button {
+    padding: 5px 10px;
+    border: 1px solid #d0e4ef;
+    border-radius: 20px;
+    background: #fff;
+    color: #245678;
+    font: inherit;
+    cursor: pointer;
+}
+
+.region-name-form button:hover,
+.region-name-form button:focus-visible {
+    background: #edf7fd;
+}
+
+/* ========================================
+   6. 인덱스 하단 풍경
+======================================== */
+
+.home-scenery {
+    position: relative;
+    flex: none;
+    width: 100%;
+    height: clamp(40px, 7vh, 76px);
+    line-height: 0;
+    pointer-events: none;
+}
+
+.home-scenery > svg {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.scenery-mountain {
+    fill: #b8def6;
+}
+
+.scenery-snow,
+.scenery-windows {
+    fill: #f7fcff;
+}
+
+.scenery-buildings {
+    fill: #cce8f9;
+}
+
+.scenery-tower {
+    fill: none;
+    stroke: #9fd0ef;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.tower-antenna {
+    stroke-width: 2.5;
+}
+
+.tower-frame {
+    stroke-width: 4;
+}
+
+.tower-braces {
+    stroke-width: 2;
+}
+
+.scenery-wave-back {
+    fill: #d7edfb;
+}
+
+.scenery-wave-line {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 4;
+}
+
+.scenery-wave-front {
+    fill: #c5e3f8;
+}
+
+/* ========================================
+   7. 지역 설명 페이지
+======================================== */
+
+.region-detail {
+    flex: 1;
+    width: min(90%, 780px);
+    margin: 0 auto;
+    padding: clamp(40px, 8vw, 100px) 0;
+}
+
+.region-detail h1 {
+    margin: 24px 0 12px;
+    font-size: clamp(32px, 5vw, 62px);
+}
+
+.region-detail p {
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+.region-cities {
+    color: #376680;
+    font-weight: 700;
+}
+
+.back-to-map {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #185d86;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+}
+
+/* ========================================
+   8. 모바일 및 모션 설정
+======================================== */
+
+@media (max-width: 760px) {
+    .home {
+        width: min(92%, 520px);
+        margin: 0 auto;
+        padding: 24px 0 12px;
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 16px;
+    }
+
+    .intro {
+        padding-left: 0;
+    }
+
+    .main-logo {
+        font-size: clamp(48px, 14cqw, 68px);
+    }
+
+    .intro-text {
+        margin: 16px 0;
+    }
+
+    .illustrated-menu {
+        width: min(100%, 420px);
+        gap: 3px;
+    }
+
+    .region-name-form {
+        position: static;
+        margin-top: 6px;
+    }
+
+    .home-scenery {
+        margin-top: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .region-picture {
+        transition: none;
+    }
+}
